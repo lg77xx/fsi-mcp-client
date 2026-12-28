@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fsi-mcp-client"
+version = "0.1.0"
+description = "Apache-2.0 thin MCP client & offline Layer-A preview for FSI-Skill-Core"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+keywords = ["mcp", "fintech", "skills", "fsi", "recruiting"]
+
+dependencies = [
+  "pydantic>=2.7",
+  "mcp>=1.9",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+fsi-mcp-client = "fsi_mcp_client.mcp_client:main"
+
+[tool.setuptools.packages.find]
+include = ["fsi_mcp_client*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
