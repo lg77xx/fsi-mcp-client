@@ -59,3 +59,21 @@ def test_mcp_tools_registered_and_offline_plan(monkeypatch):
         "normalize_fsi_profile",
         "compute_role_gap",
     }
+
+
+def test_eu_ch_region_and_default_hosted_base(monkeypatch):
+    eng = PreviewEngine()
+    try:
+        r = eng.enhance_jd("VP, Records, Privacy and AI Governance\nGDPR and EU AI Act.", "EU_CH")
+        assert isinstance(r, contract.EnhanceResponse)
+        assert r.primary_role is not None
+        assert r.primary_role.role_id == "TECHREG-CAT2-DPO-L5"
+        assert r.rule_traces == []
+    finally:
+        eng.close()
+
+    monkeypatch.delenv("FSI_API_BASE", raising=False)
+    monkeypatch.setenv("FSI_API_KEY", "dummy-key")
+    assert mcp_client._api_config() == (mcp_client.DEFAULT_API_BASE, "dummy-key")
+    monkeypatch.delenv("FSI_API_KEY", raising=False)
+    assert mcp_client._api_config() is None

@@ -20,7 +20,7 @@ fsi-mcp-client
     "fsi-skill-core": {
       "command": "fsi-mcp-client",
       "env": {
-        "FSI_API_BASE": "https://api.example.com",
+        "FSI_API_BASE": "https://mpp.wisp.uno",
         "FSI_API_KEY": "optional-leave-blank-for-offline-preview"
       }
     }
@@ -34,9 +34,10 @@ Same tool names, same JSON wire contract (`fsi_mcp_client/contract.py`). Every r
 
 | Capability | Offline Preview (`preview_layer_a_only`) | Hosted API (`full_layer_a_and_b`) |
 | :--- | :--- | :--- |
-| Canonical role / skill match (SG SWDA + O\*NET tools) | Exact alias lookup | Full engine + title/seniority matching |
-| Applicable licences (SG/HK/UK/US) | Open registry lookup | Track-filtered statutory check |
-| `unicorn_alert` (empirical Jaccard co-occurrence) | `null` | Full `SG/HK/US/UK/AU/GLOBAL` (`k>=20, orgs>=5`) |
+| Canonical role / skill match (SG SWDA + TechReg + O\*NET tools) | Exact alias lookup | Full engine + title/seniority matching |
+| Applicable licences (SG/HK/UK/US/EU\_CH) | Open registry lookup | Track- and domain-gated statutory check |
+| `unicorn_alert` (empirical Jaccard co-occurrence) | `null` | Full `SG/HK/US/UK/AU/EU_CH/GLOBAL` (`k>=20, orgs>=5`) |
+| `rule_traces` (SoD/conflation, implicit reg rules, bridges) | `[]` | Full deterministic `v1.6.0-techreg` ruleset (33 reg rules, 5 conflation rules, 13 bridges) |
 | `transferability_score` weights | Layer-A importance only | Seniority-split multi-region Layer B weights |
 | `anti_bs_probes` (Green/Red Flag rubrics) | `[]` | Full domain rubric bank |
 | `mpc_pitch_card` / `eeo_disposition_note` | Empty | Versioned server templates |

@@ -30,6 +30,7 @@ def test_preview_db_contains_zero_layer_b_rows():
             "role_control",
             "genai_exposure",
             "comp_band",
+            "implicit_reg_rule",
         ):
             assert conn.execute(f"SELECT count(*) FROM {tbl}").fetchone()[0] == 0, tbl
         sources = {r[0] for r in conn.execute("SELECT source_id FROM source").fetchall()}

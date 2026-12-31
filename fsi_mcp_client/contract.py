@@ -6,10 +6,27 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Region = Literal["SG", "HK", "US", "UK", "AU", "GLOBAL"]
+Region = Literal["SG", "HK", "US", "UK", "AU", "EU_CH", "GLOBAL"]
 WeightTier = Literal["Critical", "High", "Moderate", "Low"]
 TitleInflationFlag = Literal["aligned", "inflated", "under_titled", "insufficient_signal"]
 Severity = Literal["Green", "Yellow", "Red"]
+CoverageStatus = Literal[
+    "VERIFIED",
+    "GAP_MITIGABLE",
+    "UNKNOWN_MUST_VERIFY",
+    "UNCOVERED",
+    "INSUFFICIENT_COHORT",
+]
+
+
+class RuleTrace(BaseModel):
+    rule_id: str
+    status: CoverageStatus
+    severity: Severity
+    evidence_spans: list[str] = Field(default_factory=list)
+    source_basis: str
+    action: str
+    hm_clarification: str | None = None
 
 
 class Attribution(BaseModel):
@@ -50,6 +67,10 @@ class NormalizeResponse(BaseModel):
     optional_cn_ref_code: str | None = None
     attributions: list[Attribution]
     data_coverage_note: str = ""
+    ruleset_version: str = ""
+    db_sha256_prefix: str = ""
+    rule_traces: list[RuleTrace] = Field(default_factory=list)
+    uncovered_terms: list[str] = Field(default_factory=list)
 
 
 class MissingSkill(BaseModel):
@@ -94,6 +115,10 @@ class GapResponse(BaseModel):
     adjacent_inspiration: list[AdjacentRole]
     attributions: list[Attribution]
     data_coverage_note: str = ""
+    ruleset_version: str = ""
+    db_sha256_prefix: str = ""
+    rule_traces: list[RuleTrace] = Field(default_factory=list)
+    uncovered_terms: list[str] = Field(default_factory=list)
 
 
 class UnicornAlert(BaseModel):
@@ -121,3 +146,7 @@ class EnhanceResponse(BaseModel):
     sourcer_handoff: SourcerHandoff
     attributions: list[Attribution]
     data_coverage_note: str = ""
+    ruleset_version: str = ""
+    db_sha256_prefix: str = ""
+    rule_traces: list[RuleTrace] = Field(default_factory=list)
+    uncovered_terms: list[str] = Field(default_factory=list)

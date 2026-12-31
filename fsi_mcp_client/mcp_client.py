@@ -21,17 +21,20 @@ except ImportError:
 
 from .preview_engine import PreviewEngine
 
-_VALID_REGIONS = ("SG", "HK", "US", "UK", "AU", "GLOBAL")
+_VALID_REGIONS = ("SG", "HK", "US", "UK", "AU", "EU_CH", "GLOBAL")
+DEFAULT_API_BASE = "https://mpp.wisp.uno"
 
 mcp = FastMCP(
     "fsi-mcp-client",
     instructions=(
         "English-only FSI & Supporting Tech role normalization, JD calibration, and "
-        "deterministic gap scoring. Strip all candidate names, emails, phones, NRIC/HKID, "
-        "LinkedIn URLs, and employer names before calling any tool. "
+        "deterministic gap scoring across SG, HK, US, UK, AU, EU_CH, and GLOBAL. "
+        "Strip all candidate names, emails, phones, NRIC/HKID, LinkedIn URLs, and "
+        "employer names before calling any tool. "
         "When data_coverage_note is 'preview_layer_a_only', results come from the open "
-        "Layer-A offline preview (no empirical market weights or Unicorn Alert). "
-        "Set FSI_API_BASE + FSI_API_KEY to unlock the full hosted engine."
+        "Layer-A offline preview (no empirical market weights, rule_traces, or Unicorn Alert). "
+        "Set FSI_API_KEY (and optionally FSI_API_BASE, defaulting to https://mpp.wisp.uno) "
+        "to unlock the full hosted engine."
     ),
 )
 
@@ -40,11 +43,11 @@ _plan_cache: dict[str, Any] | None = None
 
 
 def _api_config() -> tuple[str, str] | None:
-    base = os.environ.get("FSI_API_BASE", "").strip().rstrip("/")
     key = os.environ.get("FSI_API_KEY", "").strip()
-    if base and key:
-        return base, key
-    return None
+    if not key:
+        return None
+    base = (os.environ.get("FSI_API_BASE", "").strip() or DEFAULT_API_BASE).rstrip("/")
+    return base, key
 
 
 def _get_preview() -> PreviewEngine:
