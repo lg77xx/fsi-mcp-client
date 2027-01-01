@@ -20,7 +20,7 @@ fsi-mcp-client
     "fsi-skill-core": {
       "command": "fsi-mcp-client",
       "env": {
-        "FSI_API_BASE": "https://mpp.wisp.uno",
+        "FSI_API_BASE": "https://engine.7bank.uk",
         "FSI_API_KEY": "optional-leave-blank-for-offline-preview"
       }
     }

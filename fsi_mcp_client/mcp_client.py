@@ -22,7 +22,7 @@ except ImportError:
 from .preview_engine import PreviewEngine
 
 _VALID_REGIONS = ("SG", "HK", "US", "UK", "AU", "EU_CH", "GLOBAL")
-DEFAULT_API_BASE = "https://mpp.wisp.uno"
+DEFAULT_API_BASE = "https://engine.7bank.uk"
 
 mcp = FastMCP(
     "fsi-mcp-client",
@@ -33,7 +33,7 @@ mcp = FastMCP(
         "employer names before calling any tool. "
         "When data_coverage_note is 'preview_layer_a_only', results come from the open "
         "Layer-A offline preview (no empirical market weights, rule_traces, or Unicorn Alert). "
-        "Set FSI_API_KEY (and optionally FSI_API_BASE, defaulting to https://mpp.wisp.uno) "
+        "Set FSI_API_KEY (and optionally FSI_API_BASE, defaulting to https://engine.7bank.uk) "
         "to unlock the full hosted engine."
     ),
 )
